@@ -31,6 +31,10 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
+    background: linear-gradient(rgba(245, 245, 245, 0.9), rgba(245, 245, 245, 0.9)),
+                url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
 }
 
 #landing-container h1 {
@@ -47,6 +51,7 @@ body {
 
 .magnetic-wrap {
     display: inline-block;
+    padding: 2rem;
 }
 
 .magnetic-btn {
@@ -121,22 +126,88 @@ nav ul li a {
     text-align: center;
     margin: 2rem 5%;
     border-radius: 20px;
-    transition: background 1s ease;
+    transition: all 1s ease;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+}
+
+.seasonal-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
 }
 
 .hero-content h2 {
-    font-size: 2.5rem;
+    font-size: 3rem;
     margin-bottom: 1rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.3);
 }
 
 /* Seasonal Themes */
-body.spring .seasonal-hero { background-color: var(--spring-accent); }
-body.summer .seasonal-hero { background-color: var(--summer-accent); }
-body.autumn .seasonal-hero { background-color: var(--autumn-accent); }
-body.winter .seasonal-hero { background-color: var(--winter-accent); }
+body.spring .seasonal-hero {
+    background-image: url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=80');
+}
+body.summer .seasonal-hero {
+    background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80');
+}
+body.autumn .seasonal-hero {
+    background-image: url('https://images.unsplash.com/photo-1476820865390-c52aeebb9891?auto=format&fit=crop&w=1600&q=80');
+}
+body.winter .seasonal-hero {
+    background-image: url('https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=1600&q=80');
+}
 
 section {
     padding: 5rem 5%;
+}
+
+.section-container {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-container .text-content {
+    flex: 1;
+}
+
+.section-container .image-content {
+    flex: 1;
+}
+
+.section-container .image-content img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 768px) {
+    .section-container {
+        flex-direction: column;
+        gap: 2rem;
+    }
 }
 
 h3 {
@@ -156,7 +227,18 @@ h3 {
     padding: 2rem;
     border-radius: 15px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    border-top: 5px solid var(--accent-color);
 }
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+body.spring .card { border-top-color: var(--spring-accent); }
+body.summer .card { border-top-color: var(--summer-accent); }
+body.autumn .card { border-top-color: var(--autumn-accent); }
+body.winter .card { border-top-color: var(--winter-accent); }
 
 footer {
     padding: 3rem 5%;
